@@ -1,0 +1,327 @@
+// ------------------------------------
+// Components > Home Hero
+// ------------------------------------
+
+@use "../vendor/mq";
+
+// Static Hero Image (optional)
+.c-hero-image {
+  margin-bottom: calc(var(--content-flow) * 2);
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  @include mq.mq($from: tablet) {
+    height: 500px;
+  }
+
+  @include mq.mq($from: desktop) {
+    height: 600px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+// Homepage Layout
+.c-homepage-layout {
+  display: grid;
+  gap: calc(var(--grid-gap) * 1.5);
+  margin-bottom: calc(var(--content-flow) * 2);
+
+  @include mq.mq($from: desktop) {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  &__main {
+    // Main column
+  }
+
+  &__sidebar {
+    @include mq.mq($from: desktop) {
+      padding-left: var(--grid-gap);
+      border-left: var(--border-width) var(--border-style) var(--color-border-secondary);
+    }
+  }
+}
+
+
+// Question Cards Container
+.c-question-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// Question Card
+.c-question-card {
+  background: var(--color-background-primary);
+  border: none;
+  border-bottom: 1px solid var(--color-border-secondary);
+  padding: 1.25rem 0;
+  position: relative;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &--featured {
+    padding: 2.5rem 0 !important;
+
+    .c-question-card__content {
+      min-height: 180px;
+      align-items: center;
+    }
+
+    .c-question-card__title h3 {
+      font-size: 2rem !important;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .c-question-card__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+  }
+
+  &--static {
+    background: var(--color-background-secondary);
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+    padding: 5px 10px;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+
+    @include mq.mq($from: tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__title {
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: var(--radius);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e2e2e2 0%, #f5f5f5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      span {
+        font-size: 1.125rem;
+        color: var(--color-text-secondary);
+        font-weight: 500;
+      }
+    }
+  }
+
+  &__info {
+    padding: 0 1rem;
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+  }
+}
+
+// Card Buttons
+.c-btn-card {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+  width: 100%;
+
+  // Inside featured card, buttons are 50% width and centered
+  .c-question-card--featured .c-question-card__actions & {
+    width: 50%;
+    margin: 0 auto;
+  }
+
+  &--primary {
+    background: var(--ghost-accent-color);
+    color: white !important;
+
+    &:hover {
+      opacity: 0.9;
+      background: var(--ghost-accent-color);
+    }
+  }
+
+  &--secondary {
+    background: white;
+    color: var(--color-text-primary) !important;
+    border-color: var(--color-border-primary);
+
+    &:hover {
+      background: var(--color-background-secondary);
+    }
+  }
+}
+
+// Dark mode button overrides
+[data-user-color-scheme='dark'] .c-btn-card,
+:root:not([data-user-color-scheme]).is-darkModeAdminSetting-enabled .c-btn-card {
+  &--primary {
+    background: var(--ghost-accent-color);
+    color: white !important;
+
+    &:hover {
+      opacity: 0.9;
+      background: var(--ghost-accent-color);
+    }
+  }
+
+  &--secondary {
+    background: #000000;
+    color: #ffffff !important;
+    border-color: #ffffff;
+
+    &:hover {
+      background: #1a1a1a;
+      color: #ffffff !important;
+      border-color: #ffffff;
+    }
+  }
+}
+
+// Sidebar Styles
+.c-sidebar-header {
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__location {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+.c-sidebar-feed {
+  // Feed container
+}
+
+.c-sidebar-article {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border-secondary);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+
+    a {
+      color: var(--color-text-primary);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+}
+
+.c-sidebar-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-secondary);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
