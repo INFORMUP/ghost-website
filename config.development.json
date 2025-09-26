@@ -1,0 +1,28 @@
+{
+  "url": "http://localhost:2368/",
+  "server": {
+    "port": 2368,
+    "host": "127.0.0.1"
+  },
+  "database": {
+    "client": "sqlite3",
+    "connection": {
+      "filename": "/Users/cmaury/Dev/informUP/informup/content/data/ghost-local.db"
+    }
+  },
+  "mail": {
+    "transport": "Direct"
+  },
+  "logging": {
+    "transports": ["file", "stdout"]
+  },
+  "process": "local",
+  "paths": {
+    "contentPath": "/Users/cmaury/Dev/informUP/informup/content"
+  },
+  "formbricks": {
+    "apiKey": "e77080d795e1b204e6eb65a37469e733",
+    "baseUrl": "https://app.formbricks.com",
+    "environmentId": "cmb87q82g0111z401srx7yr8u"
+  }
+}
